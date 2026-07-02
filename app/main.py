@@ -33,7 +33,7 @@ async def run_pipeline(city: str, category: str, count: int, headless: bool = Tr
         console=console
     ) as search_progress:
         search_progress.add_task(description="Searching for business listings...", total=None)
-        raw_leads = searcher.search(city, category, max_count=count * 2) # Search for more to account for duplicates
+        raw_leads = await searcher.search(city, category, max_count=count) # Get exactly what the user asks for
         
     if not raw_leads:
         console.print("[bold red]No leads found during search phase. Exiting.[/bold red]")

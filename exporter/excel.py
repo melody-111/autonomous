@@ -24,22 +24,43 @@ class ExcelExporter:
         # Convert leads to list of dicts mapped to columns
         data = []
         for lead in leads:
+            # Website Status
+            web_status = "No"
+            if lead.website:
+                if lead.website_status in ["404", "500", "Broken", "Not Available"]:
+                    web_status = "Broken"
+                else:
+                    web_status = "Has"
+                    
+            # GMB Status
+            gmb_status = "Not Listed"
+            if lead.source == "Google Maps":
+                if lead.phone_number and lead.address:
+                    gmb_status = "Listed & Complete"
+                else:
+                    gmb_status = "Incomplete"
+                    
+            # Social Media Status
+            insta_status = "Active" if lead.instagram else "Not Present"
+            fb_status = "Active" if lead.facebook else "Not Present"
+            
             row = {
                 "Business Name": lead.name,
                 "Category": lead.category,
-                "City": lead.city,
-                "Address": lead.address,
+                "City/Area": lead.city,
                 "Phone Number": lead.phone_number,
                 "Email": lead.email,
-                "Website": lead.website,
-                "Website Status": lead.website_status,
-                "Google Business Status": lead.google_business_status,
-                "Instagram": lead.instagram,
-                "Facebook": lead.facebook,
-                "LinkedIn": lead.linkedin,
+                "Website URL": lead.website,
+                "Website Status": web_status,
+                "GMB Status": gmb_status,
+                "Instagram URL": lead.instagram,
+                "Instagram Status": insta_status,
+                "Facebook URL": lead.facebook,
+                "Facebook Status": fb_status,
+                "LinkedIn URL": lead.linkedin,
                 "Ratings": lead.ratings,
                 "Reviews": lead.reviews,
-                "Service Gap": lead.service_gap,
+                "Visible Service Gaps": lead.service_gap,
                 "Source": lead.source
             }
             data.append(row)
